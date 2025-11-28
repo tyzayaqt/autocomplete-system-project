@@ -1,0 +1,7 @@
+#.gitignore
+.vscode/
+*.o
+*.exe
+*.out
+main
+DS_Store
