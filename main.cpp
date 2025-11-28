@@ -28,14 +28,15 @@ struct trieNode {
            void remove(const string& key); 
         };
 
-        void printBanner(); void frogHopAnimation(); 
+        void printBanner(); 
+        void frogHopAnimation(); 
         void ripple(); 
         void printPrompt(); 
         void printColoredSuggestion(const string& word);
 
 int main() { 
     autocompleteSystem ac;
-    
+
     ac.insert("apple"); 
     ac.insert("appetizer"); 
     ac.insert("application"); 
@@ -46,31 +47,45 @@ int main() {
     ac.insert("frog"); 
     ac.insert("pond");
      ac.insert("lily"); 
-     printBanner(); 
+
+     printBanner();
+
      string input; 
      printPrompt();
       while (true) { 
         getline(cin, input); 
-        if (input == "exit") break; // Delete command 
+        if (input == "exit") break;
+
         if (input.rfind("delete ", 0) == 0) { 
             string word = input.substr(7); 
             ac.remove(word); 
             cout << "🐸 Deleted: " << word << endl; 
             printPrompt(); 
-            continue; 
+            continue;
+            
+        if (input.rfind("add ", 0) == 0) {
+        string word = input.substr(4);
+        ac.insert(word);
+        cout << "🐸 Added: " << word << endl;
+        printPrompt();
+        continue;
+    }
+
         } frogHopAnimation();
          vector<string> suggestions = ac.getSuggestions(input);
           if (suggestions.empty()) { cout << "\033[91m❌ No suggestions found in Keroppi's pond.\033[0m\n"; }
            else {
              cout << "\033[93m🐸 Keroppi suggests:\033[0m\n";
               for (string s : suggestions) printColoredSuggestion(s); 
-            } printPrompt(); } 
-            cout << "\033[95mGoodbye! Keroppi waves goodbye! 🐸🌸\033[0m\n"; 
+            } printPrompt(); 
+        } 
+            
+        cout << "\033[95mGoodbye! Keroppi waves goodbye! 🐸🌸\033[0m\n"; 
             
             return 0;
  }
 
-// ------------------------------------------------- // IMPLEMENTATION OF ALL FUNCTIONS // ------------------------------------------------- // 
+// IMPLEMENTATION OF ALL FUNCTIONS // 
 
 trieNode::trieNode() { 
     isEndOfWord = false; 
@@ -150,7 +165,7 @@ bool autocompleteSystem::removeWord(trieNode* node, const string& key, int depth
         return false; 
     }
 
-    // ----------------------- // UI IMPLEMENTATION // ----------------------- //
+ 
     void printBanner() { 
         cout << "\033[96m"; cout << R"( ⠀⠀⠀⠀⣀⣤⣤⣤⣤⣀⠀⠀⠀⠀ ⠀⠀⣠⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀ ⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀ 🐸 ⢸⣿⣿⣿⡿⠛⠛⠛⢿⣿⣿⣿⣿⡇ Keroppi’s ⢸⣿⣿⣿⣇ ⠀⠀⠀⣸⣿⣿⣿⡇ Autocomplete Pond ⠀⢿⣿⣿⣿⣷⣶⣾⣿⣿⣿⣿⡿⠀ ⠀⠀⠻⣿⣿⣿⣿⣿⣿⣿⣿⠟⠀⠀ )"; 
         cout << "\n🌸 Welcome to the Pond! 🌸\n";
