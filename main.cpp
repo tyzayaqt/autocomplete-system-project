@@ -5,22 +5,22 @@ using namespace std;
 
 const int alphabet = 26;
 
-struct TrieNode { 
-    TrieNode* children[alphabet]];
+struct trieNode { 
+    trieNode* children[alphabet];
      bool isEndOfWord; 
-     TrieNode(); 
+     trieNode(); 
     
     };
 
-    class AutocompleteSystem { 
+    class autocompleteSystem { 
         private: 
-        TrieNode* root; 
+        trieNode* root; 
         int getLetter(char c); 
-        void suggestWord(TrieNode* node, string currPrefix, vector<string>& results);
-        bool removeWord(TrieNode* node, const string& key, int depth);
+        void suggestWord(trieNode* node, string currPrefix, vector<string>& results);
+        bool removeWord(trieNode* node, const string& key, int depth);
 
         public:
-           AutocompleteSystem(); 
+           autocompleteSystem(); 
            void insert(string key); 
            vector<string> getSuggestions(string prefix); 
            void remove(const string& key); 
@@ -28,4 +28,21 @@ struct TrieNode {
 
 int main (){
     return 0;
+}
+
+// ------------------------------------------------- // IMPLEMENTATION OF ALL FUNCTIONS // ------------------------------------------------- // 
+
+trieNode::trieNode() { 
+    isEndOfWord = false; 
+    for (int i = 0; i < alphabet; i++){
+    children[i] = nullptr;
+    }
+ }
+
+ autocompleteSystem::autocompleteSystem()  { 
+    root = new trieNode();
+ }
+
+ int autocompleteSystem::getLetter(char c) { 
+    return c - 'a'; 
 }
