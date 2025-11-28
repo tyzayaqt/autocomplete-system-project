@@ -94,3 +94,33 @@ void autocompleteSystem::suggestWord(trieNode* node, string currPrefix, vector<s
     suggestWord(node->children[i], currPrefix + char('a' + i), results); 
 }
 
+void autocompleteSystem::remove(const string& key) { 
+    removeWord(root, key, 0); 
+} 
+
+
+bool autocompleteSystem::removeWord(trieNode* node, const string& key, int depth) { 
+    if (!node) return false; 
+    if (depth == key.size()) { 
+        if (!node->isEndOfWord) 
+        return false; node->isEndOfWord = false; 
+        for (int i = 0; i < alphabet; i++) 
+        if (node->children[i]) return false; 
+        return true; 
+    } 
+    int index = getLetter(key[depth]); 
+    if (!node->children[index]) {
+    return false; 
+    }
+    bool shouldDeleteChild = removeWord(node->children[index], key, depth + 1);
+
+     if (shouldDeleteChild) { delete node->children[index]; 
+        node->children[index] = nullptr; 
+        if (!node->isEndOfWord) { 
+            for (int i = 0; i < alphabet; i++) 
+            if (node->children[i]) 
+            return false; 
+            return true; } 
+        } 
+        return false; 
+    }
