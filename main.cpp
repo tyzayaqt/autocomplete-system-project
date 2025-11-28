@@ -3,6 +3,7 @@
 #include <string> 
 #include <chrono>
 #include <thread>
+#include <algorithm>
 using namespace std;
 
 const int alphabet = 26;
@@ -17,7 +18,8 @@ struct trieNode {
     class autocompleteSystem { 
         private: 
         trieNode* root; 
-        int getLetter(char c); 
+        const int maxSuggestions = 10;
+        int getLetter(char c) { return tolower(c) - 'a'; }
         void suggestWord(trieNode* node, string currPrefix, vector<string>& results);
         bool removeWord(trieNode* node, const string& key, int depth);
 
@@ -103,6 +105,7 @@ trieNode::trieNode() {
 }
 
 void autocompleteSystem::insert(string key) { 
+    transform(key.begin(), key.end(), key.begin(), ::tolower);
     trieNode* node = root; 
     for (char c : key) { 
         int index = getLetter(c); 
@@ -113,6 +116,7 @@ void autocompleteSystem::insert(string key) {
 }
 
 vector<string> autocompleteSystem::getSuggestions(string prefix) { 
+    transform(prefix.begin(), prefix.end(), prefix.begin(), ::tolower);
     trieNode* node = root; 
     vector<string> results; 
     for (char c : prefix) { 
@@ -126,6 +130,7 @@ return results;
 }
 
 void autocompleteSystem::suggestWord(trieNode* node, string currPrefix, vector<string>& results) { 
+    if (!node || results.size() >= maxSuggestions) return;
     if (!node) return; 
     if (node->isEndOfWord) 
     results.push_back(currPrefix); 
@@ -167,7 +172,14 @@ bool autocompleteSystem::removeWord(trieNode* node, const string& key, int depth
 
  
     void printBanner() { 
-        cout << "\033[96m"; cout << R"( ⠀⠀⠀⠀⣀⣤⣤⣤⣤⣀⠀⠀⠀⠀ ⠀⠀⣠⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀ ⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀ 🐸 ⢸⣿⣿⣿⡿⠛⠛⠛⢿⣿⣿⣿⣿⡇ Keroppi’s ⢸⣿⣿⣿⣇ ⠀⠀⠀⣸⣿⣿⣿⡇ Autocomplete Pond ⠀⢿⣿⣿⣿⣷⣶⣾⣿⣿⣿⣿⡿⠀ ⠀⠀⠻⣿⣿⣿⣿⣿⣿⣿⣿⠟⠀⠀ )"; 
+        cout << "\033[96m"; cout << R"( ⠀⠀⠀
+            ⠀⣀⣤⣤⣤⣤⣀⠀⠀⠀⠀ 
+        ⠀⠀⣠⣾⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀ 
+        ⠀⣼⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠀
+     🐸 ⢸⣿⣿⣿⡿⠛⠛⠛⢿⣿⣿⣿⣿⡇ Keroppi’s 
+        ⢸⣿⣿⣿⣇ ⠀⠀⠀⣸⣿⣿⣿⡇ Autocomplete Pond ⠀
+         ⢿⣿⣿⣿⣷⣶⣾⣿⣿⣿⣿⡿⠀ ⠀⠀
+          ⠻⣿⣿⣿⣿⣿⣿⣿⣿⠟⠀⠀ )"; 
         cout << "\n🌸 Welcome to the Pond! 🌸\n";
          cout << "-------------------------------------\n"; 
          cout << "\033[0m"; 
