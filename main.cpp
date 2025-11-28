@@ -93,3 +93,4 @@ void autocompleteSystem::suggestWord(trieNode* node, string currPrefix, vector<s
     if (node->children[i]) 
     suggestWord(node->children[i], currPrefix + char('a' + i), results); 
 }
+
